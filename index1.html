@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  EDIT GUIDE (index.html)
+  - Replace every [BRACKETED] text with your own. Search the file for "[" to find them all.
+  - Put your photo at profile.jpg, your resume at resume.pdf.
+  - Contact form: create a free form at formspree.io and replace [YOUR_FORM_ID] in the <form> action.
+  - Projects, skills, certificates and testimonials live in main.js (DATA block), not here.
+  - Colours live in style.css (:root variables).
+  - Set your real site address in the canonical and og:url tags.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahaveer Sethiya | Business Analyst, Accounting &amp; Financial Reporting</title>
+<meta name="description" content="Portfolio of Mahaveer Sethiya, Business Analyst in Jodhpur, India. Accurate USA bookkeeping, Excel dashboards and process automation for small businesses and CPA firms. Available for freelance work and full-time roles.">
+<link rel="canonical" href="https://mahaveer-fin.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mahaveer Sethiya | Business Analyst">
+<meta property="og:description" content="Accurate USA bookkeeping, Excel dashboards and process automation for small businesses and CPA firms.">
+<meta property="og:url" content="https://mahaveer-fin.github.io/">
+<meta property="og:image" content="https://mahaveer-fin.github.io/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#home">M<span>.</span>S</a>
+  <nav aria-label="Main">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <ul id="menu">
+      <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="theme" id="theme" aria-label="Switch dark or light mode">◐</button>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Mahaveer Sethiya</h1>
+      <p class="role">Business Analyst | Accounting &amp; Financial Reporting</p>
+      <p class="lead">Accurate USA bookkeeping, Excel dashboards and process automation for small businesses and CPA firms.</p>
+      <div class="btns"><a class="btn" href="#contact">Hire Me</a><a class="btn ghost" href="#projects">View Projects</a></div>
+      <p class="loc">📍 Jodhpur, Rajasthan, India</p>
+    </div>
+    <div class="photo reveal"><span aria-hidden="true">MS</span><img src="profile.jpg" alt="Portrait of Mahaveer Sethiya" width="360" height="360" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2 class="reveal">About Me</h2>
+  <div class="two">
+    <div class="reveal">
+      <p>My journey in finance started in 2021 as an Accountant at H.R. Handicrafts, where I built my foundation in accounting, financial records and reconciliations.</p>
+      <p>In 2022, I joined CA Farid Khan &amp; Company as an Accounts &amp; Tax Analyst, gaining practical experience in taxation, GST compliance, income tax returns, financial reporting and client management.</p>
+      <p>Over time I grew more interested in financial analysis, reporting, automation and technology. Today I work as a Business Analyst at Genpact, focusing on financial operations, Record-to-Report (R2R), reporting, Excel, SAP and ERP systems.</p>
+      <p>With 5+ years of experience, my goal is to combine finance, technology and data analytics to improve business processes and support better decisions. I'm open to connecting with international accounting firms, finance professionals and businesses for collaboration and global opportunities.</p>
+      <p><em>Still learning. Still growing. Still moving forward.</em></p>
+      <p><a class="btn" href="resume.pdf" download>Download Resume</a></p>
+      <h3>Skills</h3><div id="skills" class="skills"></div>
+    </div>
+    <ol class="timeline reveal">
+      <li><b>July 2025 - Present</b><span>Business Analyst, Genpact India Private Limited</span>QuickBooks accounting, bank reconciliation, SAP ERP (ECC) master data.</li>
+      <li><b>Jan 2024 - June 2025</b><span>K-12 Techno Service Pvt. Ltd.</span>Accounts receivable and payable, Zoho Inventory, client and vendor coordination.</li>
+      <li><b>Feb 2022 - Jan 2024</b><span>Accounts &amp; Tax Analyst, CA Farid Khan &amp; Company</span>Income tax returns, GST filing and compliances, core accounting.</li>
+      <li><b>Jan 2021 - Jan 2022</b><span>Accountant, H.R. Handicrafts</span>General accounting, banking work, billing and reconciliation.</li>
+      <li><b>2023</b><span>Master's in Accounting, JNVU Jodhpur</span></li>
+      <li><b>2021</b><span>Bachelor of Commerce, JNVU Jodhpur</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <h2 class="reveal">Projects</h2>
+  <div id="filters" class="filters" role="group" aria-label="Filter projects"></div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="process" class="wrap">
+  <h2 class="reveal">How I Work</h2>
+  <div class="steps">
+    <article class="card reveal"><i>🔍</i><h3>1. Discovery</h3><p>A short call to understand your goals, tools and deadlines.</p></article>
+    <article class="card reveal"><i>📝</i><h3>2. Proposal</h3><p>Scope, price and timeline agreed in writing before any work starts.</p></article>
+    <article class="card reveal"><i>🎨</i><h3>3. Design</h3><p>Setting up the chart of accounts, report formats and templates, or the layout of the Excel model.</p></article>
+    <article class="card reveal"><i>⚙️</i><h3>4. Development</h3><p>Doing the bookkeeping, reconciliations or model build, with regular progress updates.</p></article>
+    <article class="card reveal"><i>✅</i><h3>5. Testing</h3><p>Every figure and output is checked before you see it.</p></article>
+    <article class="card reveal"><i>🚀</i><h3>6. Delivery &amp; Support</h3><p>Handover with clear notes, plus follow-up support after delivery.</p></article>
+  </div>
+  <p class="note reveal">Typical timeline: small tasks in days, larger models in 1 to 3 weeks, agreed in the proposal. Communication: email, WhatsApp or calls, with weekly progress updates. I aim to reply within one working day.</p>
+</section>
+
+<section id="testimonials" class="wrap">
+  <h2 class="reveal">Testimonials</h2>
+  <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Testimonials">
+    <div id="slides"></div>
+    <div class="ctrl"><button id="prev" aria-label="Previous review">←</button><button id="next" aria-label="Next review">→</button></div>
+  </div>
+</section>
+
+<section id="certificates" class="wrap">
+  <h2 class="reveal">Certificates</h2>
+  <div id="certs" class="grid"></div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2 class="reveal">Contact</h2>
+  <div class="two">
+    <form class="card reveal" action="https://formspree.io/f/[YOUR_FORM_ID]" method="POST">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Project type<select name="type"><option>USA Bookkeeping</option><option>Excel Dashboards</option><option>Automation</option><option>Financial Modelling</option><option>Other</option></select></label>
+      <label>Budget<select name="budget"><option>Under $250</option><option>$250 - $1,000</option><option>$1,000+</option><option>Not sure yet</option></select></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+    <ul class="links reveal">
+      <li><a href="mailto:mahaveersethiya554@gmail.com">✉️ mahaveersethiya554@gmail.com</a></li>
+      <li><a href="tel:+917014749047">📞 +91 7014749047</a></li>
+      <li><a href="https://wa.me/917014749047" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/mahaveer-sethiya" target="_blank" rel="noopener">🔗 LinkedIn</a></li>
+      <li><a href="https://github.com/Mahaveer-Fin" target="_blank" rel="noopener">🐙 GitHub</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Mahaveer Sethiya. All rights reserved.</p>
+  <p><a href="https://www.linkedin.com/in/mahaveer-sethiya" rel="noopener">LinkedIn</a> · <a href="https://github.com/Mahaveer-Fin" rel="noopener">GitHub</a> · <a href="mailto:mahaveersethiya554@gmail.com">Email</a></p>
+</footer>
+<dialog id="lb" aria-label="Certificate preview"><img alt=""><button id="lbx" aria-label="Close preview">✕</button></dialog>
+<script src="main.js"></script>
+</body>
+</html>
