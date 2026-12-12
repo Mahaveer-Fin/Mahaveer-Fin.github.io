@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--
+  EDIT GUIDE (index.html)
+  - Replace every [BRACKETED] text with your own. Search the file for "[" to find them all.
+  - Put your photo at assets/profile.jpg, your resume at assets/resume.pdf.
+  - Contact form: create a free form at formspree.io and replace [YOUR_FORM_ID] in the <form> action.
+  - Projects, skills, certificates and testimonials live in js/main.js (DATA block), not here.
+  - Colours live in css/style.css (:root variables).
+  - Set your real site address in the canonical and og:url tags.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahaveer Sethiya | [ROLE] Portfolio</title>
+<meta name="description" content="Portfolio of Mahaveer Sethiya, [ROLE] in Jodhpur, India. [ONE-LINE VALUE PROPOSITION]. Available for freelance work and full-time roles.">
+<link rel="canonical" href="https://[YOUR-USERNAME].github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mahaveer Sethiya | [ROLE]">
+<meta property="og:description" content="[ONE-LINE VALUE PROPOSITION]">
+<meta property="og:url" content="https://[YOUR-USERNAME].github.io/">
+<meta property="og:image" content="https://[YOUR-USERNAME].github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#home">M<span>.</span>S</a>
+  <nav aria-label="Main">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <ul id="menu">
+      <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="theme" id="theme" aria-label="Switch dark or light mode">◐</button>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Mahaveer Sethiya</h1>
+      <p class="role">[ROLE, e.g. Accounting &amp; Finance Professional]</p>
+      <p class="lead">[ONE-LINE VALUE PROPOSITION, e.g. Accurate books, clean reports and on-time filings for growing businesses.]</p>
+      <div class="btns"><a class="btn" href="#contact">Hire Me</a><a class="btn ghost" href="#projects">View Projects</a></div>
+      <p class="loc">📍 Jodhpur, Rajasthan, India</p>
+    </div>
+    <div class="photo reveal"><span aria-hidden="true">MS</span><img src="assets/profile.jpg" alt="Portrait of Mahaveer Sethiya" width="360" height="360" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2 class="reveal">About Me</h2>
+  <div class="two">
+    <div class="reveal">
+      <p>[WRITE 5-8 LINES ABOUT YOUR JOURNEY: how you started, what you enjoy, what clients get from working with you.]</p>
+      <p><a class="btn" href="assets/resume.pdf" download>Download Resume</a></p>
+      <h3>Skills</h3><div id="skills" class="skills"></div>
+    </div>
+    <ol class="timeline reveal">
+      <li><b>July 2025 - Present</b><span>Genpact India Private Limited</span>QuickBooks accounting, bank reconciliation, SAP ERP (ECC) master data.</li>
+      <li><b>Jan 2024 - June 2025</b><span>K-12 Techno Service Pvt. Ltd.</span>Accounts receivable and payable, Zoho Inventory, client and vendor coordination.</li>
+      <li><b>Feb 2022 - Jan 2024</b><span>CA Farid Khan &amp; Company</span>Income tax returns, GST filing and compliances, core accounting.</li>
+      <li><b>Jan 2021 - Jan 2022</b><span>H.R. Handicrafts</span>General accounting, banking work, billing and reconciliation.</li>
+      <li><b>2023</b><span>Master's in Accounting, JNVU Jodhpur</span></li>
+      <li><b>2021</b><span>Bachelor of Commerce, JNVU Jodhpur</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <h2 class="reveal">Projects</h2>
+  <div id="filters" class="filters" role="group" aria-label="Filter projects"></div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="process" class="wrap">
+  <h2 class="reveal">How I Work</h2>
+  <div class="steps">
+    <article class="card reveal"><i>🔍</i><h3>1. Discovery</h3><p>A short call to understand your goals, tools and deadlines.</p></article>
+    <article class="card reveal"><i>📝</i><h3>2. Proposal</h3><p>Scope, price and timeline agreed in writing before any work starts.</p></article>
+    <article class="card reveal"><i>🎨</i><h3>3. Design</h3><p>[Plan or layout step: e.g. report formats, templates or workflow outline.]</p></article>
+    <article class="card reveal"><i>⚙️</i><h3>4. Development</h3><p>[Doing the work, with progress updates every [X] days.]</p></article>
+    <article class="card reveal"><i>✅</i><h3>5. Testing</h3><p>Every figure and output is checked before you see it.</p></article>
+    <article class="card reveal"><i>🚀</i><h3>6. Delivery &amp; Support</h3><p>Handover with clear notes, plus [X days] of free support.</p></article>
+  </div>
+  <p class="note reveal">Typical timeline: [e.g. 1-4 weeks]. Communication: [email / WhatsApp / calls], reply within [24 hours], weekly progress update.</p>
+</section>
+
+<section id="testimonials" class="wrap">
+  <h2 class="reveal">Testimonials</h2>
+  <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Testimonials">
+    <div id="slides"></div>
+    <div class="ctrl"><button id="prev" aria-label="Previous review">←</button><button id="next" aria-label="Next review">→</button></div>
+  </div>
+</section>
+
+<section id="certificates" class="wrap">
+  <h2 class="reveal">Certificates</h2>
+  <div id="certs" class="grid"></div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2 class="reveal">Contact</h2>
+  <div class="two">
+    <form class="card reveal" action="https://formspree.io/f/[YOUR_FORM_ID]" method="POST">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Project type<select name="type"><option>[Bookkeeping]</option><option>[GST / Tax]</option><option>[Reporting]</option><option>Other</option></select></label>
+      <label>Budget<select name="budget"><option>[Under $200]</option><option>[$200 - $500]</option><option>[$500+]</option><option>Not sure yet</option></select></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+    <ul class="links reveal">
+      <li><a href="mailto:mahaveersethiya554@gmail.com">✉️ mahaveersethiya554@gmail.com</a></li>
+      <li><a href="tel:+917014749047">📞 +91 7014749047</a></li>
+      <li><a href="https://wa.me/917014749047" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/mahaveer-sethiya" target="_blank" rel="noopener">🔗 LinkedIn</a></li>
+      <li><a href="https://github.com/[YOUR-GITHUB]" target="_blank" rel="noopener">🐙 GitHub</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Mahaveer Sethiya. All rights reserved.</p>
+  <p><a href="https://www.linkedin.com/in/mahaveer-sethiya" rel="noopener">LinkedIn</a> · <a href="https://github.com/[YOUR-GITHUB]" rel="noopener">GitHub</a> · <a href="mailto:mahaveersethiya554@gmail.com">Email</a></p>
+</footer>
+<dialog id="lb" aria-label="Certificate preview"><img alt=""><button id="lbx" aria-label="Close preview">✕</button></dialog>
+<script src="js/main.js"></script>
+</body>
+</html>
