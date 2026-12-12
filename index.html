@@ -149,12 +149,12 @@ footer{margin-top:70px;padding:30px 20px;text-align:center;border-top:1px solid 
 <section id="process" class="wrap">
   <h2 class="reveal">How I Work</h2>
   <div class="steps">
-    <article class="card reveal"><i>🔍</i><h3>1. Discovery</h3><p>A short call to understand your goals, tools and deadlines.</p></article>
-    <article class="card reveal"><i>📝</i><h3>2. Proposal</h3><p>Scope, price and timeline agreed in writing before any work starts.</p></article>
-    <article class="card reveal"><i>🎨</i><h3>3. Design</h3><p>Setting up the chart of accounts, report formats and templates, or the layout of the Excel model.</p></article>
-    <article class="card reveal"><i>⚙️</i><h3>4. Development</h3><p>Doing the bookkeeping, reconciliations or model build, with regular progress updates.</p></article>
-    <article class="card reveal"><i>✅</i><h3>5. Testing</h3><p>Every figure and output is checked before you see it.</p></article>
-    <article class="card reveal"><i>🚀</i><h3>6. Delivery &amp; Support</h3><p>Handover with clear notes, plus follow-up support after delivery.</p></article>
+    <article class="card reveal"><i>🔍</i><h3>1. Discovery</h3><p>A short conversation to understand your business needs, challenges, tools, and budget. We identify the right solutions, discuss how we can work together, and create a service that fits your requirements. Your satisfaction is our priority. We work with you until we find the right solution.</p></article>
+    <article class="card reveal"><i>📝</i><h3>2. Proposal</h3><p>A clear proposal outlining the scope of work, pricing, and delivery timeline. Everything is agreed upon in advance to ensure transparency and avoid surprises before work begins.</p></article>
+    <article class="card reveal"><i>🎨</i><h3>3. Design</h3><p>We design a solution that fits your business requirements, whether it's accounting setup, reporting formats, Excel dashboards, or financial templates. We focus on creating simple, accurate, and practical systems that make your daily work easier. Every design is tailored to improve efficiency, save time, and support better business decisions.</p></article>
+    <article class="card reveal"><i>⚙️</i><h3>4. Development</h3><p>We put the agreed plan into action by handling bookkeeping, bank reconciliations, financial reporting, Excel automation, and other required tasks. We focus on accuracy, quality, and timely delivery while keeping you updated on progress. Our goal is to deliver reliable solutions that simplify your financial operations and save valuable time.</p></article>
+    <article class="card reveal"><i>✅</i><h3>5. Testing</h3><p>We carefully review every transaction, calculation, report, and output to ensure accuracy and consistency. We check for errors, verify the results, and make necessary corrections before final delivery. Our focus is to provide reliable, high-quality work that you can trust.</p></article>
+    <article class="card reveal"><i>🚀</i><h3>6. Delivery &amp; Support</h3><p>We deliver the completed work with clear documentation and easy-to-understand instructions. We also provide follow-up support, answer your questions, and help with any necessary adjustments. Our commitment doesn't end with delivery. We aim to build long-term relationships through reliable service and continued support.</p></article>
   </div>
   <p class="note reveal">Typical timeline: small tasks in days, larger models in 1 to 3 weeks, agreed in the proposal. Communication: email, WhatsApp or calls, with weekly progress updates. I aim to reply within one working day.</p>
 </section>
@@ -184,9 +184,9 @@ footer{margin-top:70px;padding:30px 20px;text-align:center;border-top:1px solid 
       <button class="btn" type="submit">Send Message</button>
     </form>
     <ul class="links reveal">
-      <li><a href="mailto:mahaveersethiya554@gmail.com">✉️ mahaveersethiya554@gmail.com</a></li>
+      <li><a href="mailto:mahaveersethiyaa@gmail.com">✉️ mahaveersethiyaa@gmail.com</a></li>
       <li><a href="tel:+917014749047">📞 +91 7014749047</a></li>
-      <li><a href="https://wa.me/917014749047" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+      <li><a href="https://wa.me/917014749047" target="_blank" rel="noopener">💬 WhatsApp: +91 7014749047</a></li>
       <li><a href="https://www.linkedin.com/in/mahaveer-sethiya" target="_blank" rel="noopener">🔗 LinkedIn</a></li>
       <li><a href="https://github.com/Mahaveer-Fin" target="_blank" rel="noopener">🐙 GitHub</a></li>
     </ul>
@@ -196,7 +196,7 @@ footer{margin-top:70px;padding:30px 20px;text-align:center;border-top:1px solid 
 
 <footer>
   <p>© <span id="year"></span> Mahaveer Sethiya. All rights reserved.</p>
-  <p><a href="https://www.linkedin.com/in/mahaveer-sethiya" rel="noopener">LinkedIn</a> · <a href="https://github.com/Mahaveer-Fin" rel="noopener">GitHub</a> · <a href="mailto:mahaveersethiya554@gmail.com">Email</a></p>
+  <p><a href="https://www.linkedin.com/in/mahaveer-sethiya" rel="noopener">LinkedIn</a> · <a href="https://github.com/Mahaveer-Fin" rel="noopener">GitHub</a> · <a href="mailto:mahaveersethiyaa@gmail.com">Email</a></p>
 </footer>
 <dialog id="lb" aria-label="Certificate preview"><img alt=""><button id="lbx" aria-label="Close preview">✕</button></dialog>
 <script>
@@ -222,7 +222,8 @@ const DATA = {
     {title:"Computer & MS Office", issuer:"Jodhpur Institute of Technology", date:"", link:"", img:""}
   ],
   reviews: [
-    {name:"Jake Carpenter, CPA", role:"CPA Firm", quote:"Mahaveer has a strong understanding of accounting and financial operations. His attention to detail, problem-solving ability, and commitment to accuracy make him a reliable professional. He consistently focuses on delivering quality work and improving processes.", stars:5, photo:""}
+    {name:"Jake Carpenter, CPA", role:"CPA Firm", quote:"Mahaveer has a strong understanding of accounting and financial operations. His attention to detail, problem-solving ability, and commitment to accuracy make him a reliable professional. He consistently focuses on delivering quality work and improving processes.", stars:0, photo:""},
+    {name:"Manning Maribeth", role:"", quote:"I commended him for taking the initiative to help the Sales Lead to service customers. [...] This is huge and the team all looks to him to assist with the APEX Portal!", stars:0, photo:""}
   ]
 };
 
@@ -285,7 +286,7 @@ lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbx"
 $("#slides").innerHTML = DATA.reviews.map((r, i) => `
   <figure class="slide${i ? "" : " on"}">
     ${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.name)}">` : `<div class="av" aria-hidden="true">${esc(r.name.replace(/[^A-Za-z]/g, "").charAt(0) || "★")}</div>`}
-    <q>${esc(r.quote)}</q><div class="stars" aria-label="${r.stars} out of 5 stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
+    <q>${esc(r.quote)}</q>${r.stars ? `<div class="stars" aria-label="${r.stars} out of 5 stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>` : ""}
     <figcaption><b>${esc(r.name)}</b><br><small>${esc(r.role)}</small></figcaption></figure>`).join("");
 const slides = document.querySelectorAll(".slide");
 let cur = 0, timer;
