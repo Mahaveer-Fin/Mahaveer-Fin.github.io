@@ -2,10 +2,10 @@
 <!--
   EDIT GUIDE (index.html)
   - Replace every [BRACKETED] text with your own. Search the file for "[" to find them all.
-  - Put your photo at assets/profile.jpg, your resume at assets/resume.pdf.
+  - Put your photo at profile.jpg, your resume at resume.pdf.
   - Contact form: create a free form at formspree.io and replace [YOUR_FORM_ID] in the <form> action.
-  - Projects, skills, certificates and testimonials live in js/main.js (DATA block), not here.
-  - Colours live in css/style.css (:root variables).
+  - Single-file version: projects, skills, certificates and reviews are in the DATA block inside the <script> near the bottom.
+  - Colours are in the :root block inside the <style> near the top.
   - Set your real site address in the canonical and og:url tags.
 -->
 <html lang="en">
@@ -19,13 +19,72 @@
 <meta property="og:title" content="Mahaveer Sethiya | Business Analyst">
 <meta property="og:description" content="Accurate USA bookkeeping, Excel dashboards and process automation for small businesses and CPA firms.">
 <meta property="og:url" content="https://mahaveer-fin.github.io/">
-<meta property="og:image" content="https://mahaveer-fin.github.io/assets/profile.jpg">
+<meta property="og:image" content="https://mahaveer-fin.github.io/profile.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1020">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<style>
+/* EDIT GUIDE (style.css)
+   Change the whole colour theme in :root (dark) and [data-theme="light"].
+   --a1 / --a3 are the gradient colours, --a2 is the highlight colour. Fonts: --fh headings, --fb body. */
+:root{--bg:#0b1020;--text:#e8ecf8;--muted:#a3aecb;--glass:rgba(255,255,255,.06);--border:rgba(255,255,255,.13);--a1:#5b6cff;--a2:#22d3ee;--a3:#8b3dff;--grad:linear-gradient(135deg,var(--a1),var(--a3));--r:18px;--fh:'Poppins',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+[data-theme="light"]{--bg:#f4f6fc;--text:#10172e;--muted:#4b5675;--glass:rgba(255,255,255,.8);--border:rgba(16,23,46,.13)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:16px/1.7 var(--fb);overflow-x:hidden;transition:background .3s}
+h1,h2,h3,.logo,.btn{font-family:var(--fh)}a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:99}
+.wrap{max-width:1100px;margin:auto;padding:84px 20px 20px}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--glass);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.logo{font-weight:700;font-size:1.3rem;text-decoration:none}.logo span{color:var(--a2)}
+.nav ul{list-style:none;display:flex;gap:22px;padding:0}.nav li a{text-decoration:none;color:var(--muted);transition:color .2s}.nav li a:hover{color:var(--text)}
+.theme,.burger{background:none;border:1px solid var(--border);color:var(--text);border-radius:10px;width:42px;height:42px;cursor:pointer;font-size:1.1rem}
+.nav nav{margin-left:auto;margin-right:12px}.burger{display:none;padding:10px}.burger i{display:block;height:2px;background:var(--text);margin:5px 0}
+.hero{position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;z-index:1;padding-top:40px}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:float 12s ease-in-out infinite}
+.b1{width:420px;height:420px;background:var(--a1);top:-80px;left:-80px}.b2{width:360px;height:360px;background:var(--a2);bottom:-80px;right:-60px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.1)}}
+.eyebrow{color:var(--a2);font-weight:500}h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="light"] h1{background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.role{font:600 1.3rem var(--fh);margin:10px 0}.lead{color:var(--muted);max-width:520px}.loc{margin-top:18px;color:var(--muted)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--grad);color:#fff;text-decoration:none;border:2px solid transparent;font-weight:600;cursor:pointer;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(91,108,255,.4)}.btn.ghost{background:none;border-color:var(--a1);color:var(--text)}
+.photo{position:relative;width:min(320px,80vw);aspect-ratio:1;margin:auto;border-radius:50%;padding:6px;background:var(--grad);display:grid;place-items:center;overflow:hidden}
+.photo span{font:700 4rem var(--fh);color:#fff}.photo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:28px}h2::after{content:"";display:block;width:60px;height:4px;border-radius:4px;background:var(--grad);margin-top:8px}
+h3{font-size:1.1rem;margin:18px 0 8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.card,.timeline li,.skills,.carousel{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);backdrop-filter:blur(12px)}
+.card{padding:22px;transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-6px);border-color:var(--a1)}
+.skills{padding:18px}.sk{margin-bottom:12px;font-size:.92rem}.sk div{height:8px;border-radius:8px;background:var(--border);margin-top:4px;overflow:hidden}.sk i{display:block;height:100%;width:0;background:var(--grad);transition:width 1.2s}
+.timeline{list-style:none;padding:0;border-left:3px solid var(--a1);margin-left:8px}.timeline li{margin:0 0 14px 18px;padding:12px 16px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-29px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--a2)}
+.timeline b{display:block;color:var(--a2);font-size:.85rem}.timeline span{display:block;font-weight:600}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.filters button{background:var(--glass);color:var(--text);border:1px solid var(--border);padding:8px 18px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.proj{padding:0;overflow:hidden}.thumb{height:170px;background:var(--grad);position:relative}.thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.proj .in{padding:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tags span{font-size:.75rem;padding:3px 10px;border-radius:99px;border:1px solid var(--border);color:var(--a2)}
+.proj a{margin-right:14px;font-weight:600;color:var(--a2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.steps i{font-style:normal;font-size:2rem}.note{margin-top:22px;color:var(--muted)}
+.carousel{padding:30px;text-align:center;max-width:720px;margin:auto}.slide{display:none}.slide.on{display:block;animation:fade .5s}@keyframes fade{from{opacity:0}}
+.slide img,.av{width:70px;height:70px;border-radius:50%;object-fit:cover;margin:auto;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700}
+.slide q{display:block;margin:16px 0;font-size:1.1rem}.stars{color:#f5b301;letter-spacing:3px}.ctrl{margin-top:14px;display:flex;gap:10px;justify-content:center}
+.ctrl button,#lbx{background:var(--glass);color:var(--text);border:1px solid var(--border);border-radius:50%;width:42px;height:42px;cursor:pointer}
+.cert{cursor:pointer;text-align:left}.cert small{color:var(--muted);display:block}.cert a,.cert button{color:var(--a2);font-weight:600;background:none;border:0;cursor:pointer;font:inherit;padding:0;text-decoration:underline}
+dialog{border:0;background:var(--bg);border-radius:var(--r);padding:12px;max-width:90vw}dialog::backdrop{background:rgba(0,0,0,.7)}dialog img{max-height:80vh}
+form{display:grid;gap:14px}label{display:grid;gap:4px;font-weight:500}input,select,textarea{font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.links{list-style:none;padding:0;display:grid;gap:14px;align-content:start}.links a{display:block;padding:15px 18px;border-radius:var(--r);background:var(--glass);border:1px solid var(--border);text-decoration:none;transition:transform .2s}.links a:hover{transform:translateX(6px)}
+footer{margin-top:70px;padding:30px 20px;text-align:center;border-top:1px solid var(--border);color:var(--muted)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:800px){.hero-grid,.two{grid-template-columns:1fr}.photo{order:-1;width:220px}.burger{display:block}
+.nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--border)}.nav ul.open{display:flex}.nav li a{display:block;padding:14px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+</style>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -54,7 +113,7 @@
       <div class="btns"><a class="btn" href="#contact">Hire Me</a><a class="btn ghost" href="#projects">View Projects</a></div>
       <p class="loc">📍 Jodhpur, Rajasthan, India</p>
     </div>
-    <div class="photo reveal"><span aria-hidden="true">MS</span><img src="assets/profile.jpg" alt="Portrait of Mahaveer Sethiya" width="360" height="360" onerror="this.remove()"></div>
+    <div class="photo reveal"><span aria-hidden="true">MS</span><img src="profile.jpg" alt="Portrait of Mahaveer Sethiya" width="360" height="360" onerror="this.remove()"></div>
   </div>
 </section>
 
@@ -67,7 +126,7 @@
       <p>Over time I grew more interested in financial analysis, reporting, automation and technology. Today I work as a Business Analyst at Genpact, focusing on financial operations, Record-to-Report (R2R), reporting, Excel, SAP and ERP systems.</p>
       <p>With 5+ years of experience, my goal is to combine finance, technology and data analytics to improve business processes and support better decisions. I'm open to connecting with international accounting firms, finance professionals and businesses for collaboration and global opportunities.</p>
       <p><em>Still learning. Still growing. Still moving forward.</em></p>
-      <p><a class="btn" href="assets/resume.pdf" download>Download Resume</a></p>
+      <p><a class="btn" href="resume.pdf" download>Download Resume</a></p>
       <h3>Skills</h3><div id="skills" class="skills"></div>
     </div>
     <ol class="timeline reveal">
@@ -140,6 +199,119 @@
   <p><a href="https://www.linkedin.com/in/mahaveer-sethiya" rel="noopener">LinkedIn</a> · <a href="https://github.com/Mahaveer-Fin" rel="noopener">GitHub</a> · <a href="mailto:mahaveersethiya554@gmail.com">Email</a></p>
 </footer>
 <dialog id="lb" aria-label="Certificate preview"><img alt=""><button id="lbx" aria-label="Close preview">✕</button></dialog>
-<script src="js/main.js"></script>
+<script>
+/* EDIT GUIDE (main.js)
+   Edit the DATA block below: skills, projects, certificates and testimonials.
+   - Add a project: copy one object in "projects", change it. "cat" creates the filter buttons automatically.
+   - Add images in assets/ and put the path in "img" (leave "" for a gradient placeholder).
+   - Skills are plain tags (add or remove names). Leave demo/code empty to hide those links. */
+const DATA = {
+  skills: ["QuickBooks Online","QuickBooks Desktop","Odoo","Bookkeeping","Financial Accounting","U.S. GAAP","Bank & Credit Card Reconciliation","Accounts Payable & Receivable","General Ledger","Journal Entries","Month-End Closing","Financial Reporting","Financial Modelling","FP&A","Budgeting & Forecasting","Microsoft Excel","Google Sheets","SAP ERP (ECC MDM)","GST & Income Tax"],
+  projects: [
+    {title:"QuickBooks & Odoo: Bookkeeping, Transactions and Reconciliation", cat:"Bookkeeping",
+     desc:"Ran structured bookkeeping workflows in QuickBooks Online, QuickBooks Desktop and Odoo: recording and categorising transactions, managing accounts payable and receivable, reconciling bank and credit card accounts, posting journal entries and keeping the General Ledger and Chart of Accounts accurate. Supported month-end closing and financial reporting, and tracked daily payments in Google Sheets.",
+     tech:["QuickBooks Online","QuickBooks Desktop","Odoo","Excel","Google Sheets"], img:"", demo:"", code:""},
+    {title:"Workplace Vending Business Model, Jamaica (Upwork client)", cat:"Financial Modelling",
+     desc:"Built an integrated Excel financial model for a workplace vending machine business: revenue forecasts from employee numbers, purchase rates, product mix and installation schedules, with Conservative, Base and Optimistic scenarios. Includes Profit & Loss, Cash Flow and Balance Sheet projections, break-even and machine-level profitability, and funding and loan repayment analysis. Uses sample data and illustrative assumptions.",
+     tech:["Excel","Financial Modelling","Scenario Planning","FP&A"], img:"", demo:"", code:""}
+  ],
+  certs: [
+    {title:"Tally", issuer:"NASBA", date:"", link:"", img:""},
+    {title:"SAP MDM", issuer:"SHRM", date:"", link:"", img:""},
+    {title:"QuickBooks Online", issuer:"NASBA", date:"", link:"", img:""},
+    {title:"Computer & MS Office", issuer:"Jodhpur Institute of Technology", date:"", link:"", img:""}
+  ],
+  reviews: [
+    {name:"Jake Carpenter, CPA", role:"CPA Firm", quote:"Mahaveer has a strong understanding of accounting and financial operations. His attention to detail, problem-solving ability, and commitment to accuracy make him a reliable professional. He consistently focuses on delivering quality work and improving processes.", stars:5, photo:""}
+  ]
+};
+
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const root = document.documentElement;
+
+/* Theme */
+$("#theme").addEventListener("click", () => {
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+/* Mobile menu */
+const burger = $("#burger"), menu = $("#menu");
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+
+/* Skills */
+$("#skills").innerHTML = `<div class="tags">${DATA.skills.map(s => `<span>${esc(s)}</span>`).join("")}</div>`;
+
+/* Projects + filters */
+const cats = ["All", ...new Set(DATA.projects.map(p => p.cat))];
+$("#filters").innerHTML = cats.map((c, i) => `<button aria-pressed="${i === 0}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+function drawProjects(cat) {
+  $("#grid").innerHTML = DATA.projects.filter(p => cat === "All" || p.cat === cat).map(p => `
+    <article class="card proj in">
+      <div class="thumb">${p.img ? `<img src="${esc(p.img)}" alt="Screenshot of ${esc(p.title)}" loading="lazy">` : ""}</div>
+      <div class="in"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+      <div class="tags">${p.tech.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo</a>` : ""}${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">GitHub</a>` : ""}</div>
+    </article>`).join("");
+}
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  drawProjects(b.dataset.c);
+});
+drawProjects("All");
+
+/* Certificates + lightbox */
+$("#certs").innerHTML = DATA.certs.map((c, i) => `
+  <article class="card cert"><h3>${esc(c.title)}</h3><small>${esc(c.issuer)}${c.date ? " · " + esc(c.date) : ""}</small>
+  ${c.img ? `<button data-i="${i}">View credential</button>` : c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">View credential</a>` : ""}</article>`).join("");
+const lb = $("#lb");
+$("#certs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const c = DATA.certs[b.dataset.i];
+  $("img", lb).src = c.img; $("img", lb).alt = c.title + " certificate";
+  lb.showModal();
+});
+lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbx") lb.close(); });
+
+/* Testimonials carousel */
+$("#slides").innerHTML = DATA.reviews.map((r, i) => `
+  <figure class="slide${i ? "" : " on"}">
+    ${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.name)}">` : `<div class="av" aria-hidden="true">${esc(r.name.replace(/[^A-Za-z]/g, "").charAt(0) || "★")}</div>`}
+    <q>${esc(r.quote)}</q><div class="stars" aria-label="${r.stars} out of 5 stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
+    <figcaption><b>${esc(r.name)}</b><br><small>${esc(r.role)}</small></figcaption></figure>`).join("");
+const slides = document.querySelectorAll(".slide");
+let cur = 0, timer;
+const show = n => { slides[cur].classList.remove("on"); cur = (n + slides.length) % slides.length; slides[cur].classList.add("on"); };
+$("#prev").onclick = () => show(cur - 1);
+$("#next").onclick = () => show(cur + 1);
+if (slides.length < 2) document.querySelector(".ctrl").hidden = true;
+if (slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const start = () => { timer = setInterval(() => show(cur + 1), 6000); };
+  const car = $("#carousel");
+  ["mouseenter", "focusin"].forEach(ev => car.addEventListener(ev, () => clearInterval(timer)));
+  ["mouseleave", "focusout"].forEach(ev => car.addEventListener(ev, start));
+  start();
+}
+
+/* Scroll reveal + skill bars */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll("[data-w]").forEach(b => b.style.width = b.dataset.w + "%");
+  io.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+$("#year").textContent = new Date().getFullYear();
+
+</script>
 </body>
 </html>
