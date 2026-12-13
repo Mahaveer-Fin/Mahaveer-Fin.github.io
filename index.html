@@ -3,7 +3,7 @@
   EDIT GUIDE (index.html)
   - Replace every [BRACKETED] text with your own. Search the file for "[" to find them all.
   - Put your photo at profile.jpg, your resume at resume.pdf.
-  - Contact form: create a free form at formspree.io and replace [YOUR_FORM_ID] in the <form> action.
+  - Contact form: create a free form at formspree.io, then paste its ID into FORMSPREE_ID near the bottom script.
   - Single-file version: projects, skills, certificates and reviews are in the DATA block inside the <script> near the bottom.
   - Colours are in the :root block inside the <style> near the top.
   - Set your real site address in the canonical and og:url tags.
@@ -84,6 +84,7 @@ footer{margin-top:70px;padding:30px 20px;text-align:center;border-top:1px solid 
 .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--border)}.nav ul.open{display:flex}.nav li a{display:block;padding:14px 20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
+.happy{margin:0;color:var(--muted);font-size:.95rem}#fstatus{margin:0;color:var(--a2);min-height:1.2em}
 </style>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -176,13 +177,16 @@ footer{margin-top:70px;padding:30px 20px;text-align:center;border-top:1px solid 
 <section id="contact" class="wrap">
   <h2 class="reveal">Contact</h2>
   <div class="two">
-    <form class="card reveal" action="https://formspree.io/f/[YOUR_FORM_ID]" method="POST">
+    <form id="cform" class="card reveal" method="POST">
       <label>Name<input name="name" required autocomplete="name"></label>
       <label>Email<input type="email" name="email" required autocomplete="email"></label>
-      <label>Project type<select name="type"><option>USA Bookkeeping</option><option>Excel Dashboards</option><option>Automation</option><option>Financial Modelling</option><option>Other</option></select></label>
-      <label>Budget<select name="budget"><option>Under $250</option><option>$250 - $1,000</option><option>$1,000+</option><option>Not sure yet</option></select></label>
-      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <label>Work or business<input name="business" autocomplete="organization" placeholder="Your company, or what you do"></label>
+      <label>Project type / your problem<textarea name="problem" rows="5" required placeholder="Tell me what you need help with"></textarea></label>
+      <input type="hidden" name="_subject" value="New enquiry from my portfolio website">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <p class="happy">Thank you for reaching out. I'm happy to discuss your needs and will get back to you shortly.</p>
       <button class="btn" type="submit">Send Message</button>
+      <p id="fstatus" role="status" aria-live="polite"></p>
     </form>
     <ul class="links reveal">
       <li><a href="mailto:mahaveersethiyaa@gmail.com">✉️ mahaveersethiyaa@gmail.com</a></li>
@@ -206,6 +210,7 @@ footer{margin-top:70px;padding:30px 20px;text-align:center;border-top:1px solid 
    - Add a project: copy one object in "projects", change it. "cat" creates the filter buttons automatically.
    - Add images in assets/ and put the path in "img" (leave "" for a gradient placeholder).
    - Skills are plain tags (add or remove names). Leave demo/code empty to hide those links. */
+const FORMSPREE_ID = "mwlboqdl"; // from formspree.io/f/mwlboqdl
 const DATA = {
   skills: ["QuickBooks Online","QuickBooks Desktop","Odoo","Bookkeeping","Financial Accounting","U.S. GAAP","Bank & Credit Card Reconciliation","Accounts Payable & Receivable","General Ledger","Journal Entries","Month-End Closing","Financial Reporting","Financial Modelling","FP&A","Budgeting & Forecasting","Microsoft Excel","Google Sheets","SAP ERP (ECC MDM)","GST & Income Tax"],
   projects: [
@@ -324,6 +329,21 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   io.unobserve(e.target);
 }), { threshold: .15 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* Contact form (Formspree) */
+const cform = $("#cform"), fstatus = $("#fstatus");
+cform.action = "https://formspree.io/f/" + FORMSPREE_ID;
+cform.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (FORMSPREE_ID.startsWith("PASTE")) { fstatus.textContent = "The form is not connected yet. Please email me directly."; return; }
+  const btn = cform.querySelector("button"); btn.disabled = true; fstatus.textContent = "Sending...";
+  try {
+    const r = await fetch(cform.action, { method: "POST", body: new FormData(cform), headers: { Accept: "application/json" } });
+    if (r.ok) { cform.reset(); fstatus.textContent = "Thank you! Your message has been sent. I will reply shortly."; }
+    else fstatus.textContent = "Sorry, something went wrong. Please email me directly.";
+  } catch (err) { fstatus.textContent = "Sorry, something went wrong. Please email me directly."; }
+  btn.disabled = false;
+});
 
 $("#year").textContent = new Date().getFullYear();
 
